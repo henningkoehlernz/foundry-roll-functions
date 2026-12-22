@@ -1,0 +1,52 @@
+<section class="standard-form scrollable">
+  <div class="form-group">
+    <div class="form-fields" style="font-weight: bold;">
+      <span style="flex: 1;">Function Name</span>
+      <span style="width: 90px; text-align: center;">Linear</span>
+      <span style="width: 90px; text-align: center;">Constant</span>
+      <span style="width: 32px;"></span>
+    </div>
+  </div>
+
+  {{#each entries as |entry idx|}}
+    <div class="form-group">
+      <div class="form-fields">
+        <input
+          type="text"
+          name="entries.{{idx}}.functionName"
+          value="{{entry.functionName}}"
+          placeholder="functionName"
+          required
+        />
+        <input
+          type="number"
+          name="entries.{{idx}}.linearFactor"
+          value="{{entry.linearFactor}}"
+          step="1"
+          style="max-width: 90px;"
+        />
+        <input
+          type="number"
+          name="entries.{{idx}}.constantFactor"
+          value="{{entry.constantFactor}}"
+          step="1"
+          style="max-width: 90px;"
+        />
+        <button
+          type="button"
+          data-action="deleteRow"
+          data-index="{{idx}}"
+          aria-label="Delete row"
+        >
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </div>
+    </div>
+  {{/each}}
+
+  <div class="form-group">
+    <button type="button" data-action="addRow">
+      <i class="fa-solid fa-plus"></i> Add Function
+    </button>
+  </div>
+</section>

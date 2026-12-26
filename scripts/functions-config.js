@@ -1,6 +1,6 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
-class FunctionsConfigApp extends HandlebarsApplicationMixin(ApplicationV2) {
+export class FunctionsConfigApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: `${MODULE_ID}-functions-config`,
     tag: "form",
@@ -80,3 +80,4 @@ class FunctionsConfigApp extends HandlebarsApplicationMixin(ApplicationV2) {
     await game.settings.set(MODULE_ID, "customFunctions", cleaned);
   }
 }
+

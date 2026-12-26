@@ -1,3 +1,5 @@
+import { FunctionsConfigApp } from './roll-functions.js';
+
 const MODULE_ID = "roll-functions";
 
 const REGISTERED_FUNCTIONS = new Set();

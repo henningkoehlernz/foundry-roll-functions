@@ -13,7 +13,8 @@
         "minimum": "10",
         "verified": "14"
     },
-    "scripts": [
-        "scripts/roll-functions.js"
+    "esmodules": [
+        "scripts/roll-functions.js",
+        "scripts/functions-config.js"
     ]
 }

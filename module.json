@@ -1,6 +1,6 @@
 {
     "id": "roll-functions",
-    "title": "Alternity Roll Functions",
+    "title": "Roll Functions",
     "description": "Provides customizable functions for roll evaluation.",
     "authors": [
         { "name": "Henning Koehler" }

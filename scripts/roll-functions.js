@@ -1,7 +1,6 @@
-import { FunctionsConfigApp } from './roll-functions.js';
+import { FunctionsConfigApp } from './functions-config.js';
 
 const MODULE_ID = "roll-functions";
-
 const REGISTERED_FUNCTIONS = new Set();
 
 function syncDiceFunctions() {
@@ -34,8 +33,8 @@ Hooks.once("init", () => {
     type: new ArrayField(
       new SchemaField({
         functionName: new StringField({ required: true, blank: false, initial: "myFunc" }),
-        linearFactor: new NumberField({ required: true, nullable: false, integer: true, initial: 1 }),
-        constantFactor: new NumberField({ required: true, nullable: false, integer: true, initial: 0 })
+        linearFactor: new NumberField({ required: true, nullable: false, integer: false, initial: 1 }),
+        constantFactor: new NumberField({ required: true, nullable: false, integer: false, initial: 0 })
       })
     ),
     default: [

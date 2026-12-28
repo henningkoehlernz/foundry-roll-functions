@@ -1,4 +1,5 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+const MODULE_ID = "roll-functions";
 
 export class FunctionsConfigApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
@@ -51,8 +52,8 @@ export class FunctionsConfigApp extends HandlebarsApplicationMixin(ApplicationV2
     const expanded = foundry.utils.expandObject(formData.object);
     this.#entries = Object.values(expanded.entries ?? {}).map((row) => ({
       functionName: String(row.functionName ?? ""),
-      linearFactor: Number.parseInt(row.linearFactor, 10) || 0,
-      constantFactor: Number.parseInt(row.constantFactor, 10) || 0
+      linearFactor: Number.parseFloat(row.linearFactor, 10) || 1,
+      constantFactor: Number.parseFloat(row.constantFactor, 10) || 0
     }));
   }
 
@@ -73,8 +74,8 @@ export class FunctionsConfigApp extends HandlebarsApplicationMixin(ApplicationV2
     const expanded = foundry.utils.expandObject(formData.object);
     const cleaned = Object.values(expanded.entries ?? {}).map((row) => ({
       functionName: String(row.functionName ?? "").trim(),
-      linearFactor: Number.parseInt(row.linearFactor, 10) || 0,
-      constantFactor: Number.parseInt(row.constantFactor, 10) || 0
+      linearFactor: Number.parseFloat(row.linearFactor, 10) || 1,
+      constantFactor: Number.parseFloat(row.constantFactor, 10) || 0
     }));
 
     await game.settings.set(MODULE_ID, "customFunctions", cleaned);
